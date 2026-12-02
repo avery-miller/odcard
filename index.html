@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Create and print an associate card at an exact size. Your details stay in your browser.">
+  <title>Associate card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="barcode.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <ol class="instructions">
+      <li>Go to GMil, hover over programs, click search accounts.</li>
+      <li>Search accounts by phone number, put your phone number in, copy member #.</li>
+      <li>Put member # in the rewards number box.</li>
+      <li>Fill out the rest of the boxes and hit print. PRINT AT 100% SCALE.</li>
+      <li>Cut out and laminate. Should fit the pre-made business card lamination sheets.</li>
+    </ol>
+    <div class="workspace">
+      <form id="card-form" class="editor" autocomplete="off">
+        <label for="full-name">Name</label>
+        <input id="full-name" name="fullName" maxlength="45" autocomplete="off" required>
+        <label for="job-title">Job title</label>
+        <input id="job-title" name="jobTitle" maxlength="55" autocomplete="off" list="roles" required>
+        <datalist id="roles"><option>Store Associate</option><option>Team Lead</option><option>Print Manager</option><option>Assistant Manager</option><option>Senior General Manager</option></datalist>
+        <label for="rewards">Rewards number</label>
+        <input id="rewards" name="rewards" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" title="Enter 1 to 16 digits, without spaces or dashes." required>
+        <label for="employee-id">Employee ID</label>
+        <input id="employee-id" name="employeeId" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" title="Enter 1 to 16 digits, without spaces or dashes." required>
+        <label class="check"><input id="show-numbers" type="checkbox" checked> Show barcode numbers</label>
+        <button class="print-button" type="submit">Print</button>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+      <aside class="preview-panel" aria-label="Card preview">
+        <div class="preview-canvas"><div id="preview-card" role="img" aria-label="Preview of your associate card"></div></div>
+      </aside>
+    </div>
+  </main>
+  <div id="print-output" aria-hidden="true"></div>
+  <img id="brand-logo" src="assets/Office-Depot-Logo.png" alt="" hidden>
+</body>
+</html>
